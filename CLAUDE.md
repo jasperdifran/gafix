@@ -46,7 +46,7 @@ type WorkflowRun = z.infer<typeof WorkflowRunSchema>;
 - **Validate webhook signatures**: Always verify GitHub webhook authenticity
 - **Principle of least privilege**: Request minimum necessary permissions
 - **Sanitize generated code**: Prevent injection attacks in fixes
-- **Audit dependencies**: Regular security scans of npm packages
+- **Audit dependencies**: Regular security scans of packages
 
 ### 5. Leverage AI Appropriately
 

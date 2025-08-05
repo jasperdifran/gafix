@@ -18,8 +18,20 @@ GAFIX is an intelligent bot that monitors your GitHub Actions workflows for fail
 ## Quick Start
 
 ```bash
-# Install GAFIX CLI
-npm install -g @gafix/cli
+# Clone and install dependencies
+git clone https://github.com/your-org/gafix
+cd gafix
+yarn install
+
+# Build all packages
+yarn build
+
+# Run tests
+yarn test
+
+# Install CLI globally (from packages/cli)
+yarn workspace @gafix/cli pack
+yarn global add ./packages/cli/@gafix-cli-v0.1.0.tgz
 
 # Deploy to DigitalOcean (interactive setup)
 gafix deploy
@@ -45,9 +57,29 @@ gafix configure --repo owner/repository
 
 Built as a TypeScript monorepo using:
 - **Turborepo** for monorepo management
+- **Yarn 4.x** with node-modules linker
+- **TypeScript** with strict mode
 - **Vitest** for testing
+- **ESLint & Prettier** for code quality
 - **DigitalOcean Functions** for serverless deployment
-- **Docker** for consistent builds and deployment
+
+### Package Structure
+
+- `packages/core` - Core types, errors, and utilities
+- `packages/github` - GitHub API integration and webhook handling
+- `packages/ai` - AI provider integrations (Claude, OpenAI, etc.)
+- `packages/cli` - Command-line interface for deployment and configuration
+- `apps/function` - DigitalOcean Functions application
+
+### Development Commands
+
+```bash
+yarn build        # Build all packages
+yarn test         # Run all tests
+yarn lint         # Run ESLint
+yarn typecheck    # Run TypeScript checks
+yarn format       # Format with Prettier
+```
 
 ## Contributing
 

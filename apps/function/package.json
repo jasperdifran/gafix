@@ -1,0 +1,28 @@
+{
+  "name": "@gafix/function",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build-bundle.js",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "dev": "node --watch dist/index.js",
+    "deploy": "doctl serverless deploy .",
+    "deploy:production": "NODE_ENV=production doctl serverless deploy ."
+  },
+  "dependencies": {
+    "@gafix/ai": "workspace:*",
+    "@gafix/core": "workspace:*",
+    "@gafix/github": "workspace:*",
+    "express": "^4.21.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/supertest": "^6.0.2",
+    "esbuild": "^0.25.8",
+    "supertest": "^7.0.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.3"
+  }
+}

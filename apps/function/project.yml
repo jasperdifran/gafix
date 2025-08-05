@@ -1,0 +1,26 @@
+parameters: {}
+environment: {}
+packages:
+  - name: gafix
+    shared: false
+    environment:
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET}
+      GITHUB_APP_ID: '${GITHUB_APP_ID}'
+      GITHUB_PRIVATE_KEY: ${GITHUB_PRIVATE_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      NODE_ENV: production
+    parameters: {}
+    annotations: {}
+    functions:
+      - name: webhook-handler
+        binary: false
+        main: 'packages/gafix/webhook-handler'
+        runtime: nodejs:18
+        web: true
+        webSecure: false
+        parameters: {}
+        environment: {}
+        annotations: {}
+        limits:
+          timeout: 30000
+          memory: 256

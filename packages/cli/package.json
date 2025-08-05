@@ -1,0 +1,29 @@
+{
+  "name": "@gafix/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "gafix": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gafix/ai": "workspace:*",
+    "@gafix/core": "workspace:*",
+    "@gafix/github": "workspace:*",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.3"
+  }
+}
